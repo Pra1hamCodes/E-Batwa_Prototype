@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EBATWA - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Space+Grotesk:wght@400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "surface": "#131313", "on-secondary-container": "#ffe7dc", "on-tertiary-container": "#003205",
+        "on-primary-container": "#570c00", "surface-dim": "#131313", "tertiary": "#00e639",
+        "on-secondary-fixed": "#331200", "surface-container-lowest": "#0e0e0e",
+        "inverse-primary": "#b62400", "on-secondary": "#532200", "background": "#131313",
+        "tertiary-container": "#00a827", "on-primary-fixed": "#3d0600",
+        "on-error-container": "#ffdad6", "on-surface": "#e5e2e1",
+        "on-tertiary-fixed-variant": "#00530e", "error-container": "#93000a",
+        "surface-bright": "#3a3939", "tertiary-fixed": "#72ff70", "tertiary-fixed-dim": "#00e639",
+        "surface-container-highest": "#353534", "on-background": "#e5e2e1",
+        "secondary-fixed": "#ffdbc9", "outline-variant": "#5d4039", "primary-fixed-dim": "#ffb4a3",
+        "surface-tint": "#ffb4a3", "outline": "#ad8880", "on-surface-variant": "#e6bdb4",
+        "surface-container-high": "#2a2a2a", "primary": "#ffb4a3",
+        "on-primary-fixed-variant": "#8b1900", "surface-container-low": "#1c1b1b",
+        "secondary-container": "#ae4f00", "on-tertiary-fixed": "#002203", "on-tertiary": "#003907",
+        "primary-fixed": "#ffdad2", "on-primary": "#630f00", "surface-variant": "#353534",
+        "inverse-on-surface": "#313030", "secondary": "#ffb68d", "error": "#ffb4ab",
+        "inverse-surface": "#e5e2e1", "on-error": "#690005", "secondary-fixed-dim": "#ffb68d",
+        "primary-container": "#ff5631", "surface-container": "#201f1f",
+        "on-secondary-fixed-variant": "#763300"
+      },
+      "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      "spacing": { "lg": "24px", "gutter": "20px", "unit": "4px", "sm": "8px", "xs": "4px", "xl": "40px", "md": "16px", "margin": "32px" },
+      "fontFamily": { "body-md": ["Space Grotesk"], "data-mono": ["Space Mono"], "h1": ["Syne"], "h2": ["Syne"], "label-caps": ["Space Mono"], "body-lg": ["Space Grotesk"], "h3": ["Syne"] },
+      "fontSize": {
+        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+        "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+        "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+        "h2": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+        "label-caps": ["12px", {"lineHeight": "1", "fontWeight": "700"}],
+        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+        "h3": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+      }
+    },
+  },
+}
+</script>
+<style>
+body { background-color: #0a0a0a; color: #e5e2e1; }
+.portfolio-glow { text-shadow: 0 0 25px rgba(232, 54, 10, 0.6); color: #ff5631; }
+.glass-panel { background: rgba(19, 19, 19, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+.status-light { width: 6px; height: 6px; border-radius: 50%; background: #00e639; box-shadow: 0 0 8px #00e639; }
+</style>
+<style>body { min-height: max(884px, 100dvh); }</style>
+</head>
+<body class="font-body-md antialiased">
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(255,180,163,0.1)]">
+<div class="flex justify-between items-center px-gutter py-md max-w-[1440px] mx-auto">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<h1 class="font-h2 text-h2 font-extrabold text-primary tracking-widest">EBATWA</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform cursor-pointer" data-icon="sensors">sensors</span>
+</div>
+</div>
+</header>
+<main class="pt-[80px] pb-[100px] px-margin max-w-[1440px] mx-auto space-y-xl">
+<section class="mt-lg">
+<div class="flex flex-col items-center text-center space-y-xs">
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-60 uppercase tracking-widest">Available Portfolio</p>
+<h2 class="font-h1 text-h1 portfolio-glow">$42,891.55</h2>
+<div class="flex items-center gap-xs font-data-mono text-data-mono text-tertiary">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span>+12.4% (24H)</span>
+</div>
+</div>
+<div class="mt-xl glass-panel rounded-xl p-lg relative overflow-hidden group">
+<div class="absolute top-4 right-4 flex items-center gap-xs">
+<div class="status-light"></div>
+<span class="font-data-mono text-[10px] text-on-surface-variant uppercase">Live MATIC/USD</span>
+</div>
+<div class="flex justify-between items-end h-[120px] gap-1 px-sm">
+<div class="w-full bg-primary/20 h-[30%] rounded-t-sm group-hover:bg-primary/40 transition-all"></div>
+<div class="w-full bg-primary/20 h-[45%] rounded-t-sm group-hover:bg-primary/40 transition-all"></div>
+<div class="w-full bg-primary/20 h-[40%] rounded-t-sm group-hover:bg-primary/40 transition-all"></div>
+<div class="w-full bg-primary/20 h-[60%] rounded-t-sm group-hover:bg-primary/40 transition-all"></div>
+<div class="w-full bg-primary/20 h-[55%] rounded-t-sm group-hover:bg-primary/40 transition-all"></div>
+<div class="w-full bg-primary/20 h-[80%] rounded-t-sm group-hover:bg-primary/40 transition-all"></div>
+<div class="w-full bg-primary/20 h-[75%] rounded-t-sm group-hover:bg-primary/40 transition-all"></div>
+<div class="w-full bg-primary/20 h-[90%] rounded-t-sm group-hover:bg-primary/40 transition-all"></div>
+<div class="w-full bg-primary h-[95%] rounded-t-sm group-hover:shadow-[0_0_15px_rgba(255,180,163,0.3)] transition-all"></div>
+</div>
+<div class="flex justify-between mt-md border-t border-white/5 pt-sm font-data-mono text-[10px] text-on-surface-variant">
+<span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>LIVE</span>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<a href="send-assets.html" class="flex flex-col items-center justify-center gap-sm p-lg glass-panel rounded-xl hover:bg-primary-container/10 transition-all active:scale-95 no-underline">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="north_east">north_east</span>
+<span class="font-label-caps text-label-caps text-on-surface">Send</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center gap-sm p-lg glass-panel rounded-xl hover:bg-primary-container/10 transition-all active:scale-95 no-underline">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="south_west">south_west</span>
+<span class="font-label-caps text-label-caps text-on-surface">Receive</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center gap-sm p-lg glass-panel rounded-xl hover:bg-primary-container/10 transition-all active:scale-95 no-underline">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="swap_horiz">swap_horiz</span>
+<span class="font-label-caps text-label-caps text-on-surface">Swap</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center gap-sm p-lg glass-panel rounded-xl hover:bg-primary-container/10 transition-all active:scale-95 no-underline">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="add_shopping_cart">add_shopping_cart</span>
+<span class="font-label-caps text-label-caps text-on-surface">Buy</span>
+</a>
+</section>
+<section class="space-y-md">
+<div class="flex justify-between items-center px-xs">
+<h3 class="font-h3 text-h3 text-on-surface">Digital Assets</h3>
+<span class="font-data-mono text-[12px] text-primary cursor-pointer hover:underline">View All</span>
+</div>
+<div class="space-y-sm">
+<div class="glass-panel p-md rounded-xl flex items-center justify-between group hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center border border-white/5 relative">
+<img class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGDR2SZW_l6TSRpTzGi6kuNGF-Duu4t24UMkSia8aFGq3qu8UFprY0iE0E5zsWcl6Wm7UMzp6AFIzZqoJv3q1aNy9igp5gqBx1OeCqVLEeq2MVgoeTewV8JeLz6fO-KqCq_8j2vUEK4v8toPQU-KUNLx2EP_2XK2K8bsxnjjPL2v9VqDV1Z_Zj8lnuH6M_MwocEkVbhczhxSNQ1RVdZRxkO4vrmictJI41YBowuu9QHTmza9qeaxMVekN3FeH78hGZaSLhqecxr5c"/>
+<div class="absolute -top-1 -right-1 status-light"></div>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-bold text-on-surface">Polygon</p>
+<p class="font-data-mono text-[12px] text-on-surface-variant opacity-60">MATIC</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-mono text-body-md font-bold text-on-surface">12,450.00</p>
+<p class="font-data-mono text-[12px] text-tertiary">$10,458.00</p>
+</div>
+</div>
+<div class="glass-panel p-md rounded-xl flex items-center justify-between group hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center border border-white/5 relative">
+<img class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg7_k8sT8goPGw8d4Ja3Q26lH6SkGhtF6Oy8ZYnhCSw6EsMqvcK9xQuviOGZiOM1gpIJtHMOMVU_-39wAsxlqFcPXdAQS49HvDqO1T9gfP7sQCtUngJ69ZpzuviQYe5TV-Kz8VcJ5JH2CuvmFptgAD8_po_9AmCUUUfBJD29xydFEc1oVx0wmwmJ9Ft6bZTqD1w4paXo56Tx6lOT2RS5-SASSHrSMBkdlHjdObZR6o8uhFtUtJLWjshLDq-tfe_uYDjxOinoDDSqs"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-bold text-on-surface">Ethereum</p>
+<p class="font-data-mono text-[12px] text-on-surface-variant opacity-60">ETH</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-mono text-body-md font-bold text-on-surface">8.421</p>
+<p class="font-data-mono text-[12px] text-tertiary">$21,052.55</p>
+</div>
+</div>
+<div class="glass-panel p-md rounded-xl flex items-center justify-between group hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center border border-white/5 relative">
+<img class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHILaASV7KYWj31q3JDBwOBOMezRYWvofXK6XEktWrrlzPNtpvQCOQqIK1mKtXT4XtH2nMP-wa3KsOWmNtaX24tW86xGvVPyAfAgMUn6Ikuyzh4cgKjDn2kq76XNsye53p4whAxMD8lfQ-hdFpJzlVRez3o1chYAcWAIIMGNZe653cVIa2SEc5y_9V_dHvX0O3MwS-DcXass0xb4521EH1TdPNSKnVmjGIpd0METOzIw1q1lGu1_zUI_X1crh4uto4_0neZeh2chA"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg font-bold text-on-surface">Tether</p>
+<p class="font-data-mono text-[12px] text-on-surface-variant opacity-60">USDT</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-mono text-body-md font-bold text-on-surface">11,381.00</p>
+<p class="font-data-mono text-[12px] text-on-surface-variant opacity-60">$11,381.00</p>
+</div>
+</div>
+</div>
+</section>
+<section class="glass-panel p-md rounded-lg bg-black/40 border-primary/10">
+<div class="flex items-center gap-sm mb-sm border-b border-white/5 pb-xs">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="terminal">terminal</span>
+<span class="font-data-mono text-[10px] text-on-surface-variant uppercase tracking-widest">Security Terminal</span>
+</div>
+<div class="font-data-mono text-[12px] space-y-1 opacity-80">
+<div class="flex gap-md"><span class="text-primary">[12:45:01]</span> <span class="text-on-surface-variant">Handshake successful via Polygon RPC</span></div>
+<div class="flex gap-md"><span class="text-primary">[12:44:59]</span> <span class="text-on-surface-variant">Signature verified: 0x82...f92a</span></div>
+<div class="flex gap-md"><span class="text-tertiary">[SYSTEM]</span> <span class="text-on-surface">All nodes synchronized. Vault status: LOCKED</span></div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface/90 backdrop-blur-md border-t border-white/5 shadow-[0_-4px_20px_rgba(0,0,0,0.5)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-lg py-2 px-4 shadow-[0_0_15px_rgba(255,86,49,0.3)] active:scale-90 duration-150 no-underline" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-data-mono text-label-caps mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-4 opacity-60 hover:bg-white/5 transition-all active:scale-90 duration-150 no-underline" href="assets-history.html">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-data-mono text-label-caps mt-1">Assets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-4 opacity-60 hover:bg-white/5 transition-all active:scale-90 duration-150 no-underline" href="send-assets.html">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+<span class="font-data-mono text-label-caps mt-1">Transfer</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-4 opacity-60 hover:bg-white/5 transition-all active:scale-90 duration-150 no-underline" href="security-vault.html">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-data-mono text-label-caps mt-1">Vault</span>
+</a>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script src="js/backend.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    // Check if wallet exists, if not generate one for demo purposes
+    if (!window.eBatwa.Wallet.exists()) {
+      const wallet = await window.eBatwa.Wallet.generate();
+      window.eBatwa.Wallet.save(wallet.privateKey, wallet.mnemonic);
+    }
+    
+    // Wire up data binding
+    async function updateData() {
+      const address = window.eBatwa.Wallet.getAddress();
+      if (!address) return;
+      
+      const network = window.eBatwa.Network.get();
+      const balance = await window.eBatwa.Blockchain.getNativeBalance(address, network);
+      
+      const priceObj = await window.eBatwa.Prices.getUSD([network.symbol]);
+      const price = priceObj[network.symbol] || 0;
+      
+      const balUSD = parseFloat(balance) * price;
+      
+      const el = document.querySelector('.portfolio-glow');
+      if (el) el.textContent = '$' + balUSD.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+    
+    updateData();
+  });
+</script>
+</body></html>

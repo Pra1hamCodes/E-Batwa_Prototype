@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>eBatwa | Technical Architecture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Syne:wght@600;700;800&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.terminal-line { overflow: hidden; white-space: nowrap; }
+@keyframes blink { 50% { opacity: 0; } }
+.cursor { display: inline-block; width: 8px; height: 16px; background-color: #e8360a; animation: blink 1s step-end infinite; vertical-align: middle; }
+.glass-card { background: rgba(28, 27, 27, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(232, 54, 10, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8); }
+.glow-border { position: relative; }
+.glow-border::after { content: ''; position: absolute; inset: -1px; background: linear-gradient(45deg, #e8360a, transparent, #e8360a); z-index: -1; filter: blur(4px); opacity: 0.3; }
+.orb { position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1; opacity: 0.15; pointer-events: none; }
+.data-stream { background: linear-gradient(to bottom, transparent, rgba(232, 54, 10, 0.05), transparent); width: 1px; height: 100%; position: absolute; animation: stream 10s linear infinite; }
+@keyframes stream { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+</style>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "outline": "#ad8880", "on-surface": "#e5e2e1", "primary-container": "#ff5631",
+        "inverse-surface": "#e5e2e1", "on-primary-container": "#570c00",
+        "on-error-container": "#ffdad6", "on-secondary-container": "#ffe7dc",
+        "on-primary-fixed-variant": "#8b1900", "surface-container-highest": "#353534",
+        "on-tertiary": "#003907", "on-secondary": "#532200", "primary-fixed-dim": "#ffb4a3",
+        "primary-fixed": "#ffdad2", "surface-tint": "#ffb4a3", "on-background": "#e5e2e1",
+        "secondary-fixed": "#ffdbc9", "on-error": "#690005", "on-primary-fixed": "#3d0600",
+        "surface-dim": "#131313", "on-tertiary-fixed-variant": "#00530e",
+        "inverse-on-surface": "#313030", "outline-variant": "#5d4039", "background": "#131313",
+        "on-secondary-fixed-variant": "#763300", "secondary": "#ffb68d",
+        "surface-container-lowest": "#0e0e0e", "surface-container-low": "#1c1b1b",
+        "primary": "#e8360a", "secondary-fixed-dim": "#ffb68d", "tertiary-fixed-dim": "#00e639",
+        "tertiary-fixed": "#72ff70", "tertiary-container": "#00a827", "error": "#ffb4ab",
+        "surface": "#131313", "surface-container-high": "#2a2a2a",
+        "on-surface-variant": "#e6bdb4", "tertiary": "#00e639",
+        "on-secondary-fixed": "#331200", "surface-variant": "#353534",
+        "on-tertiary-container": "#003205", "surface-bright": "#3a3939",
+        "secondary-container": "#ae4f00", "on-primary": "#630f00", "inverse-primary": "#b62400",
+        "surface-container": "#201f1f", "error-container": "#93000a",
+        "on-tertiary-fixed": "#002203"
+      },
+      "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      "spacing": { "md": "16px", "margin": "32px", "xl": "40px", "gutter": "20px", "unit": "4px", "sm": "8px", "lg": "24px", "xs": "4px" },
+      "fontFamily": { "label-caps": ["Space Mono"], "body-lg": ["Space Grotesk"], "data-mono": ["Space Mono"], "h3": ["Syne"], "body-md": ["Space Grotesk"], "h2": ["Syne"], "h1": ["Syne"] },
+      "fontSize": {
+        "label-caps": ["12px", {"lineHeight": "1", "fontWeight": "700"}],
+        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+        "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+        "h3": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+        "h2": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+        "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+      }
+    },
+  },
+}
+</script>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary selection:text-on-primary-container min-h-screen flex flex-col relative overflow-x-hidden">
+<div class="orb w-[400px] h-[400px] bg-primary -top-20 -left-20"></div>
+<div class="orb w-[300px] h-[300px] bg-primary bottom-40 -right-20"></div>
+<div class="data-stream left-[10%] opacity-20"></div>
+<div class="data-stream left-[90%] opacity-20" style="animation-delay: 5s;"></div>
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-white/5">
+<div class="max-w-[1280px] mx-auto flex justify-between items-center px-lg py-md">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<span class="font-h2 text-body-lg font-extrabold uppercase tracking-tighter text-on-surface">eBatwa</span>
+</div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors no-underline" href="dashboard.html">DASHBOARD</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors no-underline" href="architecture.html">ARCHITECTURE</a>
+<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 no-underline" href="technical-deep-dive.html">RESOURCES</a>
+</nav>
+<button onclick="window.location.href='dashboard.html'" class="bg-primary text-on-primary-container px-md py-sm font-label-caps text-label-caps hover:scale-105 transition-transform active:scale-95">CONNECT WALLET</button>
+</div>
+</header>
+<main class="flex-grow pt-[100px] px-lg max-w-[1280px] mx-auto w-full">
+<section class="mb-xl">
+<div class="flex flex-col gap-xs mb-md">
+<span class="font-data-mono text-label-caps uppercase tracking-[0.2em] text-primary">S_VER_05 // CORE</span>
+<h1 class="font-h1 text-h1 uppercase leading-none mt-sm">Technical<br/><span class="text-primary">Architecture</span></h1>
+</div>
+<div class="h-[1px] w-full bg-white/10"></div>
+</section>
+<section class="mb-xl">
+<div class="glow-border glass-card p-lg relative overflow-hidden">
+<div class="absolute top-md right-md font-data-mono text-[10px] text-primary/50">BUILD_V4.2.0_STABLE</div>
+<div class="font-data-mono text-data-mono space-y-md">
+<div class="flex gap-md terminal-line group"><span class="text-white/20 select-none">001</span><span class="text-primary font-bold">runtime</span><span class="text-white/40">→</span><span class="text-on-surface">React Native + Expo SDK 52 (SDK_STABLE)</span></div>
+<div class="flex gap-md terminal-line"><span class="text-white/20 select-none">002</span><span class="text-primary font-bold">target</span><span class="text-white/40">→</span><span class="text-on-surface">iOS 16+ | Android 13+ | Web (WASM_ENABLED)</span></div>
+<div class="flex gap-md terminal-line"><span class="text-white/20 select-none">003</span><span class="text-primary font-bold">language</span><span class="text-white/40">→</span><span class="text-on-surface">TypeScript (STRICT_MODE_ACTIVE)</span></div>
+<div class="flex gap-md terminal-line"><span class="text-white/20 select-none">004</span><span class="text-primary font-bold">state</span><span class="text-white/40">→</span><span class="text-on-surface">Zustand 4.x + Immer + Persistence_Layer</span></div>
+<div class="flex gap-md terminal-line"><span class="text-white/20 select-none">005</span><span class="text-primary font-bold">security</span><span class="text-white/40">→</span><span class="text-on-surface bg-primary/20 px-1 border border-primary/40">private_key_isolation = ENFORCED</span></div>
+<div class="flex gap-md terminal-line"><span class="text-white/20 select-none">006</span><span class="text-primary font-bold">blockchain</span><span class="text-white/40">→</span><span class="text-on-surface">ethers.js v6 | Polygon Mainnet | Amoy</span></div>
+<div class="flex gap-md terminal-line pt-sm"><span class="text-white/20 select-none">007</span><span class="cursor"></span></div>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-xl">
+<div class="glass-card p-lg flex flex-col gap-md border-l-4 border-l-primary">
+<div class="flex justify-between items-start">
+<h3 class="font-h3 text-h3 text-on-surface">Infura + Alchemy Synergy</h3>
+<span class="font-data-mono text-label-caps text-primary/60">PRM_001</span>
+</div>
+<div class="space-y-md">
+<p class="font-body-md text-on-surface-variant leading-relaxed">By routing live RPC requests to <span class="text-on-surface font-bold">Infura</span>, we ensure maximum uptime for real-time transaction broadcasting across global nodes.</p>
+<p class="font-data-mono text-sm text-primary/80 border-t border-white/5 pt-md">Historical data fetching is offloaded to <span class="text-on-surface underline decoration-primary/50">Alchemy's specialized indexing layers</span>. This hybrid approach eliminates latency bottlenecks during asset reconciliation and provides a 99.9% availability SLA for sub-second balance updates.</p>
+</div>
+<div class="mt-auto pt-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">hub</span>
+<span class="font-label-caps text-label-caps tracking-widest text-on-surface/50">MULTI_NODE_REDUNDANCY</span>
+</div>
+</div>
+<div class="glass-card p-lg flex flex-col gap-md border-l-4 border-l-primary">
+<div class="flex justify-between items-start">
+<h3 class="font-h3 text-h3 text-on-surface">The Ethers.js v6 Advantage</h3>
+<span class="font-data-mono text-label-caps text-primary/60">LIB_002</span>
+</div>
+<div class="space-y-md">
+<p class="font-body-md text-on-surface-variant leading-relaxed">The v6 iteration provides superior <span class="text-on-surface font-bold">modularity</span>. This is critical for mobile environments where bundle size directly impacts cold-start performance.</p>
+<p class="font-data-mono text-sm text-primary/80 border-t border-white/5 pt-md">We leverage <span class="text-on-surface">Tree-Shaking</span> to import only essential cryptographic primitives. v6 also introduces enhanced <span class="text-on-surface italic">Typed Data support (EIP-712)</span>, enabling secure, human-readable message signing for dApp interactions without exposing raw transaction payloads.</p>
+</div>
+<div class="mt-auto pt-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">bolt</span>
+<span class="font-label-caps text-label-caps tracking-widest text-on-surface/50">BUNDLE_OPTIMIZATION_MAX</span>
+</div>
+</div>
+</section>
+<section class="mb-xl">
+<div class="w-full glass-card overflow-hidden group border-white/10">
+<div class="relative h-96">
+<img class="w-full h-full object-cover opacity-40 mix-blend-luminosity group-hover:opacity-60 group-hover:scale-105 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhyvwRdLCzu-amdxVgLlfCjS_3U8Yc7mUwRN4xnpXombMu35QeR4tST1riZo1TdcbXRm2tGR8zyWcjPORqGxfGbM0Rn-b9tU9z9kc23QvrfaSB9EiJUYH3juDWYJpOyVuD7wZ7ex1SxNtXgPotirzMEH6isoDRYhcFu2-x5xxtiqBu6mYiKJFxxLEhDl7wT6SQpJwqyo7gpSCrQ7SwSNVjtOKszpwXyLDXO5Bu4Rb4DyiU-uIdD_YFGPpJSgBmcx_TnYd4JqMHcDc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-24 h-24 border border-primary/30 rounded-full animate-ping"></div>
+</div>
+</div>
+<div class="p-md flex justify-between items-center bg-surface-container-low">
+<span class="font-data-mono text-label-caps text-on-surface/60 flex items-center gap-sm">
+<span class="w-2 h-2 bg-primary rounded-full"></span>STRUCTURAL_DIAGRAM_LATEST.SVG</span>
+<button class="flex items-center gap-sm text-primary hover:text-white transition-colors">
+<span class="font-label-caps text-label-caps">DOWNLOAD_BLU_PRNT</span>
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full px-lg py-xl flex flex-col gap-lg border-t border-white/5 bg-surface-container-lowest mt-xl">
+<div class="max-w-[1280px] mx-auto w-full flex flex-col md:flex-row justify-between items-start md:items-end gap-lg">
+<div class="flex flex-col gap-sm">
+<span class="font-h1 text-h2 text-on-surface leading-none">eBatwa</span>
+<p class="font-data-mono text-[11px] max-w-sm text-on-surface-variant uppercase tracking-wider">High-integrity decentralized identity and financial primitive for the modern web.</p>
+</div>
+<div class="flex flex-wrap gap-md">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">DOCS</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">GITHUB</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">AUDITS</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">STATUS</a>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto w-full flex justify-between items-center border-t border-white/5 pt-lg">
+<span class="font-data-mono text-[10px] text-on-surface/40">© 2024 EBATWA PROTOCOL // ALL_SYSTEMS_GO</span>
+<div class="flex gap-sm items-center">
+<div class="w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_8px_#e8360a]"></div>
+<span class="font-data-mono text-[10px] text-primary">NETWORK_ONLINE</span>
+</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script src="js/backend.js"></script>
+</body></html>

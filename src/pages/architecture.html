@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>eBatwa | Technical Architecture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;family=Syne:wght@800&amp;family=Space+Mono:wght@400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.terminal-line { overflow: hidden; white-space: nowrap; border-right: 2px solid transparent; }
+@keyframes blink { 50% { border-color: #e2e2e2; } }
+.cursor { display: inline-block; width: 8px; height: 16px; background-color: #e2e2e2; animation: blink 1s step-end infinite; vertical-align: middle; }
+</style>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "surface-container-low": "#1b1b1b", "on-surface": "#e2e2e2", "inverse-on-surface": "#303030",
+        "on-error-container": "#ffdad6", "inverse-surface": "#e2e2e2",
+        "on-tertiary-container": "#757575", "surface-bright": "#393939", "on-primary": "#303030",
+        "surface-container-highest": "#353535", "primary-fixed-dim": "#c6c6c6",
+        "tertiary-container": "#000000", "tertiary-fixed": "#e2e2e2",
+        "on-surface-variant": "#cfc4c5", "inverse-primary": "#5e5e5e", "surface-dim": "#131313",
+        "tertiary-fixed-dim": "#c6c6c6", "surface": "#131313", "surface-tint": "#c6c6c6",
+        "error": "#ffb4ab", "outline": "#988e90", "on-secondary": "#2f3131",
+        "tertiary": "#c6c6c6", "primary-fixed": "#e2e2e2", "on-tertiary": "#303030",
+        "on-tertiary-fixed-variant": "#474747", "secondary": "#c6c6c7", "background": "#131313",
+        "on-background": "#e2e2e2", "surface-variant": "#353535",
+        "on-secondary-fixed": "#1a1c1c", "secondary-fixed": "#e2e2e2",
+        "surface-container-high": "#2a2a2a", "surface-container-lowest": "#0e0e0e",
+        "error-container": "#93000a", "secondary-container": "#454747",
+        "surface-container": "#1f1f1f", "on-secondary-fixed-variant": "#454747",
+        "outline-variant": "#4c4546", "on-error": "#690005", "on-tertiary-fixed": "#1b1b1b",
+        "primary": "#c6c6c6", "on-primary-fixed": "#1b1b1b",
+        "on-secondary-container": "#b4b5b5", "on-primary-fixed-variant": "#474747",
+        "on-primary-container": "#757575", "secondary-fixed-dim": "#c6c6c7",
+        "primary-container": "#000000"
+      },
+      "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      "spacing": { "xl": "64px", "lg": "32px", "sm": "8px", "container-max": "1280px", "gutter": "24px", "md": "16px", "unit": "4px", "xs": "4px" },
+      "fontFamily": { "body-md": ["Inter"], "body-lg": ["Inter"], "h1": ["Syne"], "h2": ["Syne"], "mono-note": ["Space Mono"], "body-sm": ["Inter"], "mono-label": ["Space Mono"] },
+      "fontSize": {
+        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+        "h1": ["80px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+        "h2": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+        "mono-note": ["11px", {"lineHeight": "1.0", "fontWeight": "400"}],
+        "body-sm": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}],
+        "mono-label": ["12px", {"lineHeight": "1.0", "fontWeight": "400"}]
+      }
+    },
+  },
+}
+</script>
+<style>body { min-height: max(884px, 100dvh); }</style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-on-surface selection:text-background min-h-screen flex flex-col">
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg py-md max-w-container-max mx-auto bg-background border-b border-on-surface-variant">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-background">terminal</span>
+<span class="font-h2 text-body-lg font-extrabold uppercase tracking-tighter text-on-background">eBatwa</span>
+</div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-mono-label text-mono-label text-on-surface-variant hover:bg-on-surface hover:text-surface no-underline" href="dashboard.html">DASHBOARD</a>
+<a class="font-mono-label text-mono-label text-on-surface font-bold underline underline-offset-8" href="architecture.html">ARCHITECTURE</a>
+<a class="font-mono-label text-mono-label text-on-surface-variant hover:bg-on-surface hover:text-surface transition-none no-underline" href="technical-deep-dive.html">RESOURCES</a>
+</nav>
+<button onclick="window.location.href='dashboard.html'" class="bg-on-surface text-background px-md py-xs font-mono-label text-mono-label font-bold hover:bg-background hover:text-on-surface border border-on-surface transition-none">Connect Wallet</button>
+</header>
+<main class="flex-grow pt-xl px-lg max-w-container-max mx-auto w-full mt-xl">
+<section class="mb-xl">
+<div class="flex flex-col gap-xs mb-md">
+<span class="font-mono-note text-mono-note uppercase tracking-widest text-outline">Section 05</span>
+<h1 class="font-h1 text-h1 uppercase">Technical<br/>Architecture</h1>
+</div>
+<div class="h-[1px] w-full bg-outline-variant"></div>
+</section>
+<section class="grid grid-cols-12 gap-gutter mb-xl">
+<div class="col-span-12 border border-on-surface p-lg relative bg-surface-container-lowest">
+<div class="absolute top-md right-md font-mono-note text-mono-note text-outline opacity-50">v4.2.0-STABLE</div>
+<div class="font-mono-label text-mono-label space-y-sm">
+<div class="flex gap-md terminal-line"><span class="text-outline">001</span><span class="text-on-surface font-bold">runtime</span><span class="text-outline">→</span><span class="text-on-surface">React Native + Expo SDK 52</span></div>
+<div class="flex gap-md terminal-line"><span class="text-outline">002</span><span class="text-on-surface font-bold">target</span><span class="text-outline">→</span><span class="text-on-surface">iOS 16+ | Android 13+ | Web</span></div>
+<div class="flex gap-md terminal-line"><span class="text-outline">003</span><span class="text-on-surface font-bold">language</span><span class="text-outline">→</span><span class="text-on-surface">TypeScript (strict mode)</span></div>
+<div class="flex gap-md terminal-line"><span class="text-outline">004</span><span class="text-on-surface font-bold">state</span><span class="text-outline">→</span><span class="text-on-surface">Zustand 4.x + Immer + Persist</span></div>
+<div class="flex gap-md terminal-line"><span class="text-outline">005</span><span class="text-on-surface font-bold text-error">key_rule</span><span class="text-outline">→</span><span class="text-error font-bold">private_key NEVER enters state tree</span></div>
+<div class="flex gap-md terminal-line"><span class="text-outline">006</span><span class="text-on-surface font-bold">blockchain</span><span class="text-outline">→</span><span class="text-on-surface">ethers.js v6 | Polygon Mainnet | Amoy Testnet</span></div>
+<div class="flex gap-md terminal-line"><span class="text-outline">007</span><span class="text-on-surface font-bold">indexer</span><span class="text-outline">→</span><span class="text-on-surface">Alchemy | rpc_provider → Infura</span></div>
+<div class="flex gap-md terminal-line"><span class="text-outline">008</span><span class="text-on-surface font-bold">security</span><span class="text-outline">→</span><span class="text-on-surface">expo-secure-store | biometrics | BIP-39 mnemonic</span></div>
+<div class="flex gap-md terminal-line pt-sm"><span class="text-outline">009</span><span class="cursor"></span></div>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-12 gap-gutter mb-xl items-start">
+<div class="col-span-12 md:col-span-6 bg-on-surface text-background p-lg flex flex-col gap-md border border-on-surface">
+<div class="flex justify-between items-start">
+<h3 class="font-body-md text-body-lg font-bold">Infura + Alchemy: Why Both?</h3>
+<span class="font-mono-note text-mono-note">001</span>
+</div>
+<p class="font-body-sm text-body-sm opacity-80 leading-relaxed">By routing live RPC requests to Infura, we ensure maximum uptime for real-time transaction broadcasting. Historical data fetching is offloaded to Alchemy's specialized indexing layers to reduce latency and prevent block-search bottlenecks during asset reconciliation.</p>
+<div class="mt-md pt-md border-t border-background/20 flex gap-md">
+<span class="material-symbols-outlined text-[16px]">hub</span>
+<span class="font-mono-label text-mono-label">Multi-Node Redundancy</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 bg-on-surface text-background p-lg flex flex-col gap-md border border-on-surface md:mt-xl">
+<div class="flex justify-between items-start">
+<h3 class="font-body-md text-body-lg font-bold">Why ethers.js v6?</h3>
+<span class="font-mono-note text-mono-note">002</span>
+</div>
+<p class="font-body-sm text-body-sm opacity-80 leading-relaxed">The latest v6 iteration offers superior modularity and tree-shaking capabilities. This is critical for React Native environments where cold-start times directly correlate with bundle size. Ethers v6 allows us to import only the cryptographic primitives necessary for transaction signing.</p>
+<div class="mt-md pt-md border-t border-background/20 flex gap-md">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span class="font-mono-label text-mono-label">Optimized Cold Starts</span>
+</div>
+</div>
+</section>
+<section class="mb-xl">
+<div class="w-full border border-outline-variant bg-surface-container overflow-hidden group">
+<img class="w-full h-80 object-cover grayscale opacity-30 group-hover:opacity-50 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhyvwRdLCzu-amdxVgLlfCjS_3U8Yc7mUwRN4xnpXombMu35QeR4tST1riZo1TdcbXRm2tGR8zyWcjPORqGxfGbM0Rn-b9tU9z9kc23QvrfaSB9EiJUYH3juDWYJpOyVuD7wZ7ex1SxNtXgPotirzMEH6isoDRYhcFu2-x5xxtiqBu6mYiKJFxxLEhDl7wT6SQpJwqyo7gpSCrQ7SwSNVjtOKszpwXyLDXO5Bu4Rb4DyiU-uIdD_YFGPpJSgBmcx_TnYd4JqMHcDc"/>
+<div class="p-md flex justify-between items-center bg-surface">
+<span class="font-mono-label text-mono-label">STRUCTURAL_DIAGRAM_LATEST.SVG</span>
+<span class="material-symbols-outlined">download</span>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full px-lg py-xl flex flex-col gap-lg border-t border-on-surface-variant bg-background">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-lg">
+<div class="flex flex-col gap-sm">
+<span class="font-h2 text-h2 text-on-background">eBatwa</span>
+<p class="font-mono-note text-mono-note max-w-sm opacity-60 uppercase">High-integrity decentralized identity and financial primitive for the modern web.</p>
+</div>
+<div class="flex flex-wrap gap-md">
+<a class="font-mono-label text-mono-label text-on-surface-variant hover:text-primary transition-none" href="#">DOCS</a>
+<a class="font-mono-label text-mono-label text-on-surface-variant hover:text-primary transition-none" href="#">GITHUB</a>
+<a class="font-mono-label text-mono-label text-on-surface-variant hover:text-primary transition-none" href="#">AUDITS</a>
+<a class="font-mono-label text-mono-label text-on-surface-variant hover:text-primary transition-none" href="#">STATUS</a>
+</div>
+</div>
+<div class="flex justify-between items-center border-t border-on-surface-variant pt-lg">
+<span class="font-mono-label text-mono-label text-on-background">© 2024 EBATWA PROTOCOL</span>
+<div class="flex gap-sm items-center">
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+<span class="font-mono-note text-mono-note text-on-surface-variant">NETWORK_UP_AND_RUNNING</span>
+</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script src="js/backend.js"></script>
+</body></html>

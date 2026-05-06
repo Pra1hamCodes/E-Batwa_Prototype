@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>eBatwa Protocol | Final CTA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Mono:wght@400&amp;family=Syne:wght@800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "surface-container-low": "#1b1b1b", "on-surface": "#e2e2e2", "inverse-on-surface": "#303030",
+        "on-error-container": "#ffdad6", "inverse-surface": "#e2e2e2",
+        "on-tertiary-container": "#757575", "surface-bright": "#393939", "on-primary": "#303030",
+        "surface-container-highest": "#353535", "primary-fixed-dim": "#c6c6c6",
+        "tertiary-container": "#000000", "tertiary-fixed": "#e2e2e2",
+        "on-surface-variant": "#cfc4c5", "inverse-primary": "#5e5e5e", "surface-dim": "#131313",
+        "tertiary-fixed-dim": "#c6c6c6", "surface": "#131313", "surface-tint": "#c6c6c6",
+        "error": "#ffb4ab", "outline": "#988e90", "on-secondary": "#2f3131",
+        "tertiary": "#c6c6c6", "primary-fixed": "#e2e2e2", "on-tertiary": "#303030",
+        "on-tertiary-fixed-variant": "#474747", "secondary": "#c6c6c7", "background": "#131313",
+        "on-background": "#e2e2e2", "surface-variant": "#353535",
+        "on-secondary-fixed": "#1a1c1c", "secondary-fixed": "#e2e2e2",
+        "surface-container-high": "#2a2a2a", "surface-container-lowest": "#0e0e0e",
+        "error-container": "#93000a", "secondary-container": "#454747",
+        "surface-container": "#1f1f1f", "on-secondary-fixed-variant": "#454747",
+        "outline-variant": "#4c4546", "on-error": "#690005", "on-tertiary-fixed": "#1b1b1b",
+        "primary": "#c6c6c6", "on-primary-fixed": "#1b1b1b",
+        "on-secondary-container": "#b4b5b5", "on-primary-fixed-variant": "#474747",
+        "on-primary-container": "#757575", "secondary-fixed-dim": "#c6c6c7",
+        "primary-container": "#000000"
+      },
+      "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      "spacing": { "xl": "64px", "lg": "32px", "sm": "8px", "container-max": "1280px", "gutter": "24px", "md": "16px", "unit": "4px", "xs": "4px" },
+      "fontFamily": { "body-md": ["Inter"], "body-lg": ["Inter"], "h1": ["Syne"], "h2": ["Syne"], "mono-note": ["Space Mono"], "body-sm": ["Inter"], "mono-label": ["Space Mono"] },
+      "fontSize": {
+        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+        "h1": ["80px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+        "h2": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+        "mono-note": ["11px", {"lineHeight": "1.0", "fontWeight": "400"}],
+        "body-sm": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}],
+        "mono-label": ["12px", {"lineHeight": "1.0", "fontWeight": "400"}]
+      }
+    },
+  },
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.technical-border { border: 1px solid #333333; }
+.btn-hover-invert:hover { background-color: #e2e2e2; color: #131313; }
+.btn-primary-invert:hover { background-color: transparent; color: #e2e2e2; border: 1px solid #e2e2e2; }
+</style>
+<style>body { min-height: max(884px, 100dvh); }</style>
+</head>
+<body class="bg-black text-on-background font-body-md selection:bg-primary selection:text-on-primary">
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg py-md max-w-container-max mx-auto bg-background border-b border-on-surface-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<span class="font-h2 text-body-lg font-extrabold uppercase tracking-tighter text-on-background">eBatwa</span>
+</div>
+<nav class="hidden md:flex gap-lg">
+<a class="text-on-surface-variant font-mono-label text-mono-label hover:text-primary transition-none no-underline" href="architecture.html">DOCS</a>
+<a class="text-on-surface-variant font-mono-label text-mono-label hover:text-primary transition-none no-underline" href="technical-deep-dive.html">NETWORK</a>
+<a class="text-on-surface-variant font-mono-label text-mono-label hover:text-primary transition-none no-underline" href="cta-footer.html">AUDITS</a>
+</nav>
+<button onclick="window.location.href='dashboard.html'" class="px-md py-sm bg-primary text-on-primary font-mono-label text-mono-label font-bold uppercase transition-none hover:bg-on-surface hover:text-surface">Connect Wallet</button>
+</header>
+<main class="min-h-screen flex flex-col items-center justify-center pt-xl">
+<section class="w-full max-w-container-max px-lg py-[120px] flex flex-col items-center text-center gap-xl">
+<div class="space-y-md max-w-4xl">
+<span class="font-mono-note text-mono-note text-on-background tracking-[0.18em] uppercase block">GET STARTED</span>
+<h2 class="font-h2 text-h2 font-extrabold text-white leading-[1.0] tracking-[-0.02em]">Start on Amoy.<br/>Graduate to Mainnet.</h2>
+<p class="font-body-lg text-body-lg text-white opacity-70 max-w-2xl mx-auto">The Amoy Testnet is structurally identical to Polygon Mainnet. Deploy your first wallet today with zero financial risk. No re-learning. No friction.</p>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-md">
+<a href="dashboard.html" class="h-[60px] px-lg bg-white text-black font-mono-label text-mono-label font-bold uppercase btn-primary-invert transition-none border border-white flex items-center gap-sm no-underline">
+<span class="material-symbols-outlined" data-icon="download">download</span>Download for iOS / Android</a>
+<a href="dashboard.html" class="h-[60px] px-lg bg-transparent text-white font-mono-label text-mono-label font-bold uppercase border border-on-surface-variant btn-hover-invert transition-none flex items-center gap-sm no-underline">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>Open on Web</a>
+</div>
+<div class="mt-lg p-md technical-border bg-surface-container-lowest">
+<code class="font-mono-label text-mono-label text-white opacity-45">network: polygon_amoy_testnet | chain_id: 80002 | faucet: faucet.polygon.technology</code>
+</div>
+</section>
+</main>
+<footer class="w-full px-lg py-xl flex flex-col gap-lg border-t border-on-surface-variant bg-background">
+<div class="flex flex-col md:flex-row justify-between items-center gap-md border-b border-[#333333] pb-lg">
+<div class="font-body-sm text-body-sm text-white opacity-[0.35]">© 2025 eBatwa. All rights reserved.</div>
+<div class="flex items-center flex-wrap justify-center gap-md">
+<a class="font-mono-label text-mono-label text-on-surface-variant hover:text-primary transition-none" href="#">GitHub Repository</a>
+<span class="w-[1px] h-3 bg-[#444444]"></span>
+<a class="font-mono-label text-mono-label text-on-surface-variant hover:text-primary transition-none" href="#">Documentation</a>
+<span class="w-[1px] h-3 bg-[#444444]"></span>
+<a class="font-mono-label text-mono-label text-on-surface-variant hover:text-primary transition-none" href="#">Privacy Policy</a>
+<span class="w-[1px] h-3 bg-[#444444]"></span>
+<a class="font-mono-label text-mono-label text-on-surface-variant hover:text-primary transition-none" href="#">Terms of Use</a>
+</div>
+</div>
+<div class="max-w-3xl mx-auto text-center px-md">
+<p class="font-mono-note text-mono-note text-white opacity-[0.40] leading-relaxed uppercase tracking-wider">This application deals with real cryptographic keys. Developers assume no liability for lost funds. Safeguard your 12-word recovery phrase. Security is a shared responsibility in a permissionless environment.</p>
+</div>
+<div class="flex justify-center items-center gap-xs mt-md">
+<div class="w-2 h-2 bg-primary animate-pulse"></div>
+<span class="font-mono-note text-mono-note text-on-surface-variant opacity-20">EBATWA_CORE_REVISION_2025.01</span>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script src="js/backend.js"></script>
+</body></html>

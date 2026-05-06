@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>eBatwa Protocol | Start on Amoy. Graduate to Mainnet.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&amp;family=Space+Mono:wght@400;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "outline": "#ad8880", "on-surface": "#e5e2e1", "primary-container": "#ff5631",
+        "inverse-surface": "#e5e2e1", "on-primary-container": "#570c00",
+        "on-error-container": "#ffdad6", "on-secondary-container": "#ffe7dc",
+        "on-primary-fixed-variant": "#8b1900", "surface-container-highest": "#353534",
+        "on-tertiary": "#003907", "on-secondary": "#532200", "primary-fixed-dim": "#ffb4a3",
+        "primary-fixed": "#ffdad2", "surface-tint": "#ffb4a3", "on-background": "#e5e2e1",
+        "secondary-fixed": "#ffdbc9", "on-error": "#690005", "on-primary-fixed": "#3d0600",
+        "surface-dim": "#131313", "on-tertiary-fixed-variant": "#00530e",
+        "inverse-on-surface": "#313030", "outline-variant": "#5d4039", "background": "#131313",
+        "on-secondary-fixed-variant": "#763300", "secondary": "#ffb68d",
+        "surface-container-lowest": "#0e0e0e", "surface-container-low": "#1c1b1b",
+        "primary": "#ffb4a3", "secondary-fixed-dim": "#ffb68d", "tertiary-fixed-dim": "#00e639",
+        "tertiary-fixed": "#72ff70", "tertiary-container": "#00a827", "error": "#ffb4ab",
+        "surface": "#131313", "surface-container-high": "#2a2a2a",
+        "on-surface-variant": "#e6bdb4", "tertiary": "#00e639",
+        "on-secondary-fixed": "#331200", "surface-variant": "#353534",
+        "on-tertiary-container": "#003205", "surface-bright": "#3a3939",
+        "secondary-container": "#ae4f00", "on-primary": "#630f00", "inverse-primary": "#b62400",
+        "surface-container": "#201f1f", "error-container": "#93000a",
+        "on-tertiary-fixed": "#002203", "electric-orange": "#ff5631"
+      },
+      "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      "spacing": { "md": "16px", "margin": "32px", "xl": "40px", "gutter": "20px", "unit": "4px", "sm": "8px", "lg": "24px", "xs": "4px" },
+      "fontFamily": { "label-caps": ["Space Mono"], "body-lg": ["Space Grotesk"], "data-mono": ["Space Mono"], "h3": ["Syne"], "body-md": ["Space Grotesk"], "h2": ["Syne"], "h1": ["Syne"] },
+      "fontSize": {
+        "label-caps": ["12px", {"lineHeight": "1", "fontWeight": "700"}],
+        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+        "data-mono": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400"}],
+        "h3": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+        "h2": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+        "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+      }
+    },
+  },
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.glow-text { text-shadow: 0 0 15px rgba(255, 86, 49, 0.4); }
+.glass { background: rgba(32, 31, 31, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+.btn-glass { background: rgba(255, 86, 49, 0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255, 86, 49, 0.3); transition: all 0.3s ease; }
+.btn-glass:hover { background: rgba(255, 86, 49, 0.2); border-color: rgba(255, 86, 49, 0.6); transform: translateY(-1px); }
+.mesh-gradient { background-color: #131313; background-image: radial-gradient(at 0% 0%, rgba(255, 86, 49, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(255, 86, 49, 0.1) 0px, transparent 50%); }
+.cube-wireframe { perspective: 800px; }
+.cube-inner { width: 100px; height: 100px; position: relative; transform-style: preserve-3d; animation: rotate 20s infinite linear; }
+@keyframes rotate { 0% { transform: rotateX(0) rotateY(0); } 100% { transform: rotateX(360deg) rotateY(360deg); } }
+.cube-face { position: absolute; width: 100px; height: 100px; border: 1px solid rgba(255, 86, 49, 0.4); background: rgba(255, 86, 49, 0.05); }
+.face-front { transform: translateZ(50px); } .face-back { transform: rotateY(180deg) translateZ(50px); }
+.face-right { transform: rotateY(90deg) translateZ(50px); } .face-left { transform: rotateY(-90deg) translateZ(50px); }
+.face-top { transform: rotateX(90deg) translateZ(50px); } .face-bottom { transform: rotateX(-90deg) translateZ(50px); }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white mesh-gradient">
+<header class="fixed top-0 w-full z-50 glass">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-electric-orange" data-icon="terminal">terminal</span>
+<span class="font-h1 text-xl font-extrabold uppercase tracking-tighter text-on-background">eBatwa</span>
+</div>
+<nav class="hidden md:flex gap-lg">
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-electric-orange transition-colors" href="architecture.html">DOCS</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-electric-orange transition-colors" href="technical-deep-dive.html">NETWORK</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:text-electric-orange transition-colors" href="cta-footer.html">AUDITS</a>
+</nav>
+<button id="btn-connect" onclick="window.location.href='dashboard.html'" class="px-md py-sm bg-electric-orange text-white font-label-caps text-label-caps font-bold uppercase rounded-lg hover:brightness-110 transition-all shadow-lg shadow-primary-container/20">Connect Wallet</button>
+</div>
+</header>
+<main class="min-h-screen flex flex-col items-center justify-center pt-xl relative overflow-hidden">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20 pointer-events-none cube-wireframe">
+<div class="cube-inner">
+<div class="cube-face face-front"></div><div class="cube-face face-back"></div>
+<div class="cube-face face-right"></div><div class="cube-face face-left"></div>
+<div class="cube-face face-top"></div><div class="cube-face face-bottom"></div>
+</div>
+</div>
+<section class="relative z-10 w-full max-w-5xl px-lg py-[120px] flex flex-col items-center text-center gap-xl">
+<div class="space-y-md max-w-4xl">
+<div class="flex items-center justify-center gap-sm mb-lg">
+<span class="h-[1px] w-12 bg-electric-orange"></span>
+<span class="font-label-caps text-label-caps text-electric-orange tracking-[0.25em] uppercase block">PROTOCOL EVOLUTION</span>
+<span class="h-[1px] w-12 bg-electric-orange"></span>
+</div>
+<h1 class="font-h1 text-[56px] md:text-[80px] font-extrabold text-white leading-[1.0] tracking-[-0.03em] glow-text">Start on Amoy.<br/>Graduate to Mainnet.</h1>
+<div class="glass p-lg rounded-xl mt-lg max-w-3xl mx-auto border-outline-variant/30">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">The eBatwa ecosystem is built for seamless progression. Amoy serves as our primary staging ground—a high-performance environment that mirrors Mainnet's architecture perfectly.</p>
+<div class="grid md:grid-cols-3 gap-md mt-lg text-left">
+<div class="p-sm"><h4 class="text-electric-orange font-bold text-sm mb-xs uppercase">1. Secure Staging</h4><p class="text-xs opacity-60">Validate keys and logic in an isolated Amoy sandbox.</p></div>
+<div class="p-sm"><h4 class="text-electric-orange font-bold text-sm mb-xs uppercase">2. Zero Friction</h4><p class="text-xs opacity-60">Deploy with one click using the exact same contract addresses.</p></div>
+<div class="p-sm"><h4 class="text-electric-orange font-bold text-sm mb-xs uppercase">3. Live Launch</h4><p class="text-xs opacity-60">Graduate to Polygon Mainnet when your security is proven.</p></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-md">
+<a href="dashboard.html" class="h-[64px] px-lg bg-electric-orange text-white font-label-caps text-label-caps font-bold uppercase rounded-xl flex items-center gap-md hover:scale-[1.02] transition-transform shadow-xl shadow-electric-orange/20 no-underline">
+<span class="material-symbols-outlined" data-icon="download">download</span>Get Mobile Wallet</a>
+<a href="dashboard.html" class="h-[64px] px-lg btn-glass text-white font-label-caps text-label-caps font-bold uppercase rounded-xl flex items-center gap-md no-underline">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>Launch Web App</a>
+</div>
+<div class="mt-lg p-md glass border-outline-variant/20 rounded-lg">
+<code class="font-data-mono text-[11px] text-electric-orange/70 flex flex-wrap justify-center gap-md uppercase">
+<span>NETWORK: POLYGON_AMOY</span><span class="opacity-30">|</span><span>CHAIN_ID: 80002</span><span class="opacity-30">|</span><span>STATUS: OPERATIONAL</span>
+</code>
+</div>
+</section>
+</main>
+<footer class="w-full px-lg py-xl flex flex-col gap-lg border-t border-outline-variant/30 glass">
+<div class="max-w-7xl mx-auto w-full">
+<div class="flex flex-col md:flex-row justify-between items-center gap-lg border-b border-outline-variant/20 pb-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-electric-orange text-xl" data-icon="shield">shield</span>
+<div class="font-body-md text-sm text-on-surface-variant opacity-60">© 2025 eBatwa Protocol Labs.</div>
+</div>
+<div class="flex items-center flex-wrap justify-center gap-md">
+<a class="font-label-caps text-[11px] text-on-surface-variant hover:text-electric-orange transition-colors" href="architecture.html">GITHUB</a>
+<span class="w-[1px] h-3 bg-outline-variant/40"></span>
+<a class="font-label-caps text-[11px] text-on-surface-variant hover:text-electric-orange transition-colors" href="technical-deep-dive.html">RESOURCES</a>
+<span class="w-[1px] h-3 bg-outline-variant/40"></span>
+<a class="font-label-caps text-[11px] text-on-surface-variant hover:text-electric-orange transition-colors" href="cta-footer.html">PRIVACY</a>
+<span class="w-[1px] h-3 bg-outline-variant/40"></span>
+<a class="font-label-caps text-[11px] text-on-surface-variant hover:text-electric-orange transition-colors" href="cta-footer.html">TERMS</a>
+</div>
+</div>
+<div class="max-w-3xl mx-auto text-center px-md py-lg">
+<p class="font-data-mono text-[10px] text-on-surface-variant/50 leading-relaxed uppercase tracking-wider">Protocol Risk: eBatwa interacts with underlying cryptographic primitives and smart contracts. Users maintain full custody of private keys. We cannot recover lost credentials or misrouted funds. Test all logic on Amoy before moving to Mainnet value layers.</p>
+</div>
+<div class="flex justify-center items-center gap-xs mt-md">
+<div class="w-1.5 h-1.5 bg-electric-orange animate-pulse rounded-full"></div>
+<span class="font-data-mono text-[10px] text-on-surface-variant/30 uppercase tracking-[0.2em]">EBATWA_CORE_REVISION_ALPHA_V1</span>
+</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script src="js/backend.js"></script>
+</body></html>
